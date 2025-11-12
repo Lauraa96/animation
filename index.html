@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animatie</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #050210;
+            margin: 0;
+        }
+
+
+        .ring {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#fb5dad,
+                    #55fb9f,
+                    #b97aff,
+                    #fb5dad);
+            animation: spin 1.5s linear infinite;
+        }
+
+
+        .ring::before {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: conic-gradient(#fb5dad,
+                    #55fb9f,
+                    #b97aff,
+                    #fb5dad);
+            filter: blur(15px);
+            opacity: 0.8;
+            z-index: -1;
+            animation: spin 1.5s linear infinite;
+        }
+
+
+        .ring::after {
+            content: "";
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 150px;
+            height: 150px;
+            background: #050210;
+            border-radius: 50%;
+        }
+
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ring"></div>
+</body>
+
+</html>
